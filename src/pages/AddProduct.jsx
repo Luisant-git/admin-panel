@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Upload, X, Plus } from 'lucide-react'
+import ProductAttributes from '../components/ProductAttributes'
 
 const AddProduct = () => {
   const [formData, setFormData] = useState({
@@ -24,7 +25,8 @@ const AddProduct = () => {
     tags: [],
     seoTitle: '',
     seoDescription: '',
-    status: 'active'
+    status: 'active',
+    attributes: []
   })
 
   const [images, setImages] = useState([])
@@ -81,6 +83,13 @@ const AddProduct = () => {
     setFormData(prev => ({
       ...prev,
       tags: prev.tags.filter(tag => tag !== tagToRemove)
+    }))
+  }
+
+  const handleAttributesChange = (attributes) => {
+    setFormData(prev => ({
+      ...prev,
+      attributes
     }))
   }
 
@@ -364,6 +373,18 @@ const AddProduct = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="form-section">
+          <div className="section-header">
+            <h3>Product Attributes</h3>
+            <p>Add size, color, and other product variations</p>
+          </div>
+
+          <ProductAttributes 
+            attributes={formData.attributes}
+            onAttributesChange={handleAttributesChange}
+          />
         </div>
 
         <div className="form-section">

@@ -219,5 +219,151 @@
         cursor: pointer;
       }
     }
+
+    .attributes-section {
+      .quick-attributes {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+
+        .btn-sm {
+          padding: 6px 12px;
+          font-size: 12px;
+          border-radius: 6px;
+        }
+      }
+
+      .existing-attributes {
+        margin-bottom: 20px;
+
+        .attribute-item {
+          background: var(--gray-50);
+          border: 1px solid var(--gray-200);
+          border-radius: 8px;
+          padding: 16px;
+          margin-bottom: 12px;
+
+          .attribute-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+
+            .attribute-name {
+              font-weight: 600;
+              color: var(--gray-800);
+              font-size: 14px;
+            }
+
+            .remove-attribute {
+              background: var(--danger-color);
+              color: var(--white);
+              border: none;
+              border-radius: 4px;
+              padding: 4px;
+              cursor: pointer;
+              @include flex-center;
+
+              &:hover {
+                background: #dc2626;
+              }
+            }
+          }
+
+          .attribute-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            .attribute-value {
+              background: var(--white);
+              border: 1px solid var(--gray-300);
+              padding: 4px 8px;
+              border-radius: 12px;
+              font-size: 12px;
+              color: var(--gray-700);
+            }
+          }
+        }
+      }
+
+      .add-attribute {
+        border: 1px solid var(--gray-300);
+        border-radius: 8px;
+        padding: 16px;
+        background: var(--white);
+
+        .attribute-values-input {
+          .value-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+
+            .form-input {
+              flex: 1;
+            }
+
+            .remove-value {
+              background: var(--danger-color);
+              color: var(--white);
+              border: none;
+              border-radius: 4px;
+              padding: 4px;
+              cursor: pointer;
+              @include flex-center;
+              flex-shrink: 0;
+
+              &:hover {
+                background: #dc2626;
+              }
+            }
+          }
+
+          .add-value-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+
+            &:hover {
+              background: var(--gray-200);
+            }
+          }
+        }
+
+        .add-attribute-btn {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+        }
+      }
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin-bottom: 4px;
+      }
+
+      p {
+        font-size: 14px;
+        color: var(--gray-600);
+        margin: 0;
+      }
+    }
   }
 }
